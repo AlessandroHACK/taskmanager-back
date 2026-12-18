@@ -11,7 +11,7 @@ export class ProjectController {
       project.manager = req.user.id
       try {
           await project.save() 
-          res.send('Proyecto Creando Correctamente')
+          res.json('Proyecto Creando Correctamente')
       } catch (error) {
           console.log(error)
       }
@@ -65,7 +65,7 @@ export class ProjectController {
          req.project.description = req.body.description
          await req.project.save()
          
-         res.send('Proyecto actualizado')
+         res.json('Proyecto actualizado')
       } catch (error) {
          console.log(error)
       }
@@ -78,7 +78,7 @@ export class ProjectController {
       try {
 
          await req.project.deleteOne()
-         res.send('Proyecto eliminado')
+         res.json('Proyecto eliminado')
       } catch (error) {
          console.log(error)
       }

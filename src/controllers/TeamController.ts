@@ -34,7 +34,7 @@ export class TeamMemberController {
         req.project.team.push(user.id)
         await req.project.save()
 
-        res.send('Usuario agregado correctamente')
+        res.json('Usuario agregado correctamente')
     }
 
     static removeMemberById = async (req: Request, res: Response) => {
@@ -49,7 +49,7 @@ export class TeamMemberController {
 
            await req.project.save()
 
-           res.send('Usuario eliminado correctamente')
+           res.json('Usuario eliminado correctamente')
     }
 
     static getProjecTeam = async (req: Request, res: Response) => {
@@ -57,7 +57,7 @@ export class TeamMemberController {
             path: 'team',
             select: 'id email name'
         })
-        res.send(project.team)
+        res.json(project.team)
     }
 
 }

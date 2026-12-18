@@ -15,7 +15,7 @@ export class TaskController {
             task.project = req.project.id //asignar al proyecto que pertenece
             req.project.tasks.push(task.id)
             await Promise.allSettled([task.save(), req.project.save()])
-            res.send('La tarea se creo correctamente')
+            res.json('La tarea se creo correctamente')
         } catch (error) {
             res.status(500).json({ error: "Hubo un error" })
         }
@@ -50,7 +50,7 @@ export class TaskController {
             req.task.name = req.body.name
             req.task.description = req.body.description
             await req.task.save()
-            res.send('Tarea actualizada correctamente')
+            res.json('Tarea actualizada correctamente')
 
         } catch (error) {
             res.status(500).json({ error: "Hubo un error" })
@@ -67,7 +67,7 @@ export class TaskController {
 
             await Promise.allSettled([req.task.deleteOne(), req.project.save()])
 
-            res.send('Tarea elimianda correctamente')
+            res.json('Tarea elimianda correctamente')
         } catch (error) {
             res.status(500).json({ error: "Hubo un error" })
         }
@@ -90,7 +90,7 @@ export class TaskController {
             req.task.completedBy.push(data)
 
             await req.task.save()
-            res.send('tarea actualizada')
+            res.json('tarea actualizada')
 
         } catch (error) {
             res.status(500).json({ error: "Hubo un error en el esatdo" })

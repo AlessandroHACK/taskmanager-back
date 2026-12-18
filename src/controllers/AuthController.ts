@@ -40,7 +40,7 @@ export class AuthController {
 
             await Promise.allSettled([user.save(), token.save()])
 
-            res.send('Cuenta creada con exito, revisa tu email para confirmar')
+            res.json('Cuenta creada con exito, revisa tu email para confirmar')
         } catch (error) {
             res.status(500).json({ error: "Hubo un error" })
         }
@@ -64,7 +64,7 @@ export class AuthController {
             user.confirmed = true
 
             await Promise.allSettled([user.save(), tokenExists.deleteOne()])
-            res.send('Cuenta confirmada correctamente')
+            res.json('Cuenta confirmada correctamente')
         } catch (error) {
             res.status(500).json({ error: "Hubo un error" })
         }
@@ -109,7 +109,7 @@ export class AuthController {
             //generar jwt
             const token = generateJWT({ id: user.id })
 
-            res.send(token)
+            res.json(token)
 
         } catch (error) {
             res.status(500).json({ error: "Hubo un error" })
@@ -149,7 +149,7 @@ export class AuthController {
 
             await Promise.allSettled([user.save(), token.save()])
 
-            res.send('Se envió un nuevo token a tu e-mail')
+            res.json('Se envió un nuevo token a tu e-mail')
         } catch (error) {
             res.status(500).json({ error: 'Hubo un error' })
         }
@@ -184,7 +184,7 @@ export class AuthController {
 
 
 
-            res.send('revisa tu email para instrucciones')
+            res.json('revisa tu email para instrucciones')
         } catch (error) {
             res.status(500).json({ error: 'Hubo un error' })
         }
@@ -201,7 +201,7 @@ export class AuthController {
                 const error = new Error('Token no válido')
                 return res.status(404).json({ error: error.message })
             }
-            res.send('Token válido, Define tu nuevo password')
+            res.json('Token válido, Define tu nuevo password')
         } catch (error) {
             res.status(500).json({ error: 'Hubo un error' })
         }
@@ -224,7 +224,7 @@ export class AuthController {
             user.password = await hashPassword(password)
 
             await Promise.allSettled([user.save(), tokenExists.deleteOne()])
-            res.send('El password se modifico correctamente')
+            res.json('El password se modifico correctamente')
         } catch (error) {
             res.status(500).json({ error: "Hubo un error" })
         }
@@ -254,7 +254,7 @@ export class AuthController {
 
         try {
             await req.user.save()
-            res.send('Perfil Actualizado')
+            res.json('Perfil Actualizado')
         } catch (error) {
             res.status(500).json({ error: "Hubo un error" })
         }
@@ -275,7 +275,7 @@ export class AuthController {
         try {
             user.password = await hashPassword(password) //hash nuevo password
             await user.save()
-            res.send('El password se modifico correctamente')
+            res.json('El password se modifico correctamente')
         } catch (error) {
             res.status(500).json({ error: "Hubo un error" })
         }
@@ -292,7 +292,7 @@ export class AuthController {
             return res.status(401).json({error: error.message})
         }
 
-        res.send('Password Correcto')
+        res.json('Password Correcto')
     }
 }
 

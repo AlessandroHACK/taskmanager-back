@@ -18,7 +18,7 @@ export class NoteController {
 
         try {
             await Promise.allSettled([req.task.save(), note.save()])
-            res.send('Nota creada correctamente')
+            res.json('Nota creada correctamente')
         } catch (error) {
             res.status(500).json({error: 'Hubo un error'})
         }
@@ -40,7 +40,7 @@ export class NoteController {
           //quitar nota de la tarea
           req.task.notes = req.task.notes.filter( note => note.toString() !== req.note.id.toString())
             await Promise.allSettled([req.task.save(), req.note.deleteOne()])
-            res.send('Nota Eliminada')
+            res.json('Nota Eliminada')
         } catch (error) {
             res.status(500).json({error: 'Hubo un error'})
         }
